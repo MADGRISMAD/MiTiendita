@@ -16,6 +16,6 @@ defineProps({
   letter-spacing: -0.04em;
   white-space: nowrap;
 }
-.light { color: var(--timber-ink, #1a1512); }
+.light { color: var(--timber-ink, #1b2227); }
 .dark { color: #ffffff; }
 </style>

@@ -56,7 +56,7 @@ export default defineConfig({
         name: 'Mi Tiendita',
         short_name: 'Mi Tiendita',
         description: 'Punto de venta para abarrotes, farmacias y ferreterías. Cobra aunque se vaya el internet.',
-        theme_color: '#1E5AA8',
+        theme_color: '#1B2227',
         background_color: '#F4F1EA',
         display: 'standalone',
         scope: '/',

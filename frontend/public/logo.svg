@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Mi Tiendita">
-  <rect width="120" height="120" rx="26" fill="#1E5AA8"/>
+  <rect width="120" height="120" rx="26" fill="#1B2227"/>
   <!-- Cortina de la tienda subiendo; abajo, la luz de adentro -->
-  <path fill="#fff" d="M22 28a3 3 0 0 1 3-3h70a3 3 0 0 1 3 3v12H22zM28 45h64v7H28zM28 57h64v7H28zM28 69h64v7H28z"/>
-  <path fill="#FFB02E" d="M28 81h64v16H28z"/>
+  <path fill="#CFD6DA" d="M22 28a3 3 0 0 1 3-3h70a3 3 0 0 1 3 3v12H22zM28 45h64v7H28zM28 57h64v7H28zM28 69h64v7H28z"/>
+  <path fill="#D3E65C" d="M28 81h64v16H28z"/>
 </svg>
