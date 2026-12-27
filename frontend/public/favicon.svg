@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Versión para tamaños muy chicos: menos láminas y más gruesas -->
+  <rect width="32" height="32" rx="7" fill="#1E5AA8"/>
+  <path fill="#fff" d="M4 5h24v5H4zM6 12h20v4H6z"/>
+  <path fill="#FFB02E" d="M6 18h20v9H6z"/>
+</svg>

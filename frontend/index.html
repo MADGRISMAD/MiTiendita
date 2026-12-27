@@ -2,7 +2,7 @@
 <html lang="es-MX" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,18 +16,17 @@
     <meta name="description" content="Punto de venta (POS) en la nube para tiendas en México: cobra desde celular, tablet o PC, sigue vendiendo sin internet, controla inventario y cortes de caja. 3 días gratis." />
     <!--/seo-head-->
     <meta name="format-detection" content="telephone=no" />
-    <!-- Antes de que cargue la app: el texto para buscadores sigue en la página pero no se ve, y la landing muestra su fondo oscuro con el logo. Sin JavaScript el texto se ve normal. -->
+    <!-- Antes de que cargue la app: el texto para buscadores sigue en la página pero no se ve, y la landing muestra la cortina cerrada (la misma que luego sube). Sin JavaScript el texto se ve normal. -->
     <script>if (location.pathname === '/') document.documentElement.classList.add('pre-landing')</script>
     <style>
       .seo-static { position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
-      html.pre-landing:has(#app > .seo-static) { background: linear-gradient(180deg, #171e3f 0%, #140b1b 60%); }
+      html.pre-landing:has(#app > .seo-static) { background: repeating-linear-gradient(#1e5aa8 0 44px, #174884 44px 48px); }
       html.pre-landing:has(#app > .seo-static) body { background: transparent; }
-      html.pre-landing:has(#app > .seo-static) body::before { content: ""; position: fixed; inset: 0; background: url(/logo.svg) center / 72px no-repeat; }
     </style>
     <noscript><style>.seo-static { position: static !important; width: auto !important; height: auto !important; margin: 0 auto !important; padding: 2rem 1.2rem !important; overflow: visible !important; clip: auto !important; white-space: normal !important; }</style></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Caveat:wght@700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
   <!-- Visitas sin cookies (Umami). Solo cuenta el dominio real y descarta los parámetros de la URL; alimenta hyperionmkt.com/trafico. -->
   <script defer src="https://stats.hyperionmkt.com/script.js" data-website-id="dc14a46f-1716-4d6a-be4b-bbea3eb73811" data-domains="mitiendita.software,www.mitiendita.software" data-exclude-search="true"></script>
   </head>

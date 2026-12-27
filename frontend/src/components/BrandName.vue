@@ -1,7 +1,5 @@
 <template>
-  <span class="word" :class="tone">
-    <span class="mi">Mi</span><span class="rest"> Tiendita</span>
-  </span>
+  <span class="word" :class="tone">Mi Tiendita</span>
 </template>
 
 <script setup>
@@ -12,12 +10,12 @@ defineProps({
 
 <style scoped>
 .word {
+  font-family: "Archivo", var(--font-sans);
   font-weight: 800;
-  letter-spacing: -0.03em;
+  font-stretch: 88%;
+  letter-spacing: -0.04em;
   white-space: nowrap;
 }
-.light .mi { color: var(--timber-accent, #e08a1e); }
-.light .rest { color: var(--timber-primary, #1e5aa8); }
-.dark .mi { color: #f0a94a; }
-.dark .rest { color: #ffffff; }
+.light { color: var(--timber-ink, #1a1512); }
+.dark { color: #ffffff; }
 </style>

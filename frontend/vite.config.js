@@ -50,7 +50,7 @@ export default defineConfig({
     versionFile(),
     VitePWA({
       registerType: 'prompt', // la versión nueva espera a que la persona toque «Actualizar» (ver src/appUpdate.js)
-      includeAssets: ['logo.svg', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'],
+      includeAssets: ['logo.svg', 'favicon.svg', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'],
       manifest: {
         id: '/pos',
         name: 'Mi Tiendita',
