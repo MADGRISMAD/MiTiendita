@@ -83,7 +83,7 @@ function renderMachote({ eyebrow = 'Mi Tiendita', title, body, footerNote }) {
       <td align="center">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:${BRAND.panel};border-radius:18px;overflow:hidden;box-shadow:0 16px 40px rgba(18,32,56,.10)">
           <tr>
-            <td style="background:linear-gradient(145deg,${BRAND.topbar} 0%,${BRAND.primary} 100%);padding:24px 26px;color:#ffffff">
+            <td style="background:${BRAND.topbar};padding:24px 26px;color:#ffffff">
               <div style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.78">${escapeHtml(eyebrow)}</div>
               <div style="font-size:24px;font-weight:800;letter-spacing:-0.02em;margin-top:6px;line-height:1.25">${escapeHtml(title)}</div>
             </td>
@@ -463,7 +463,7 @@ function ownerMonthlyReport(books) {
     <button type="button" onclick="window.print()">Guardar PDF</button>
   </div>
   <article class="page">
-    <header style="background:linear-gradient(145deg,${BRAND.topbar} 0%,${BRAND.primary} 100%);color:#fff;padding:16px 22px 14px">
+    <header style="background:${BRAND.topbar};color:#fff;padding:16px 22px 14px">
       <div style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.8">Soporte · Reporte mensual</div>
       <div style="font-size:18px;margin-bottom:4px">${wordmark(true)}</div>
       <div style="font-size:22px;font-weight:800;letter-spacing:-.03em;margin-top:2px">${escapeHtml(heading)}</div>
