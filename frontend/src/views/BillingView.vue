@@ -574,7 +574,7 @@ onMounted(async () => {
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--timber-accent);
+  color: var(--timber-accent-text);
 }
 .head h1 {
   margin: 0.2rem 0 0;
@@ -730,7 +730,7 @@ onMounted(async () => {
   border-color: transparent;
   background:
     linear-gradient(var(--timber-panel), var(--timber-panel)) padding-box,
-    linear-gradient(145deg, var(--timber-primary), var(--timber-accent)) border-box;
+    linear-gradient(var(--timber-primary), var(--timber-primary)) border-box;
   border: 2px solid transparent;
   box-shadow: 0 18px 40px color-mix(in srgb, var(--timber-primary) 18%, transparent);
 }

@@ -30,8 +30,8 @@ import { BRAND_STEPS, brandLoader } from "../brandTheme";
   display: grid;
   place-items: center;
   padding: 1.2rem;
-  background: radial-gradient(120% 120% at 50% 0%, #1a2a44 0%, #0a1220 70%);
-  color: #f0f4fa;
+  background: #1b2227;
+  color: #eef2f4;
   animation: bl-in 0.3s ease both;
 }
 .bl-card { display: grid; justify-items: center; gap: 0.7rem; width: min(24rem, 100%); text-align: center; }
@@ -47,13 +47,13 @@ import { BRAND_STEPS, brandLoader } from "../brandTheme";
 }
 .bl-logo.done .bl-ring { animation: none; border-color: #6ce9a6; }
 h2 { margin: 0.3rem 0 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; }
-.bl-step { margin: 0; min-height: 1.4em; color: rgba(240, 244, 250, 0.78); font-size: 0.95rem; }
+.bl-step { margin: 0; min-height: 1.4em; color: rgba(238, 242, 244, 0.78); font-size: 0.95rem; }
 .bl-bar { width: 100%; height: 0.35rem; margin-top: 0.4rem; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
-.bl-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #5b9ae8, #fff); transition: width 1s ease; }
+.bl-bar i { display: block; height: 100%; border-radius: inherit; background: #d3e65c; transition: width 1s ease; }
 .bl-bar i.done { background: #6ce9a6; transition-duration: 0.4s; }
 .bl-swatches { display: flex; gap: 1.4rem; margin-top: 0.6rem; opacity: 0; transform: translateY(6px); transition: opacity 0.4s ease, transform 0.4s ease; }
 .bl-swatches.show { opacity: 1; transform: none; }
-.bl-swatches span { display: grid; justify-items: center; gap: 0.35rem; font-size: 0.78rem; color: rgba(240, 244, 250, 0.8); }
+.bl-swatches span { display: grid; justify-items: center; gap: 0.35rem; font-size: 0.78rem; color: rgba(238, 242, 244, 0.8); }
 .bl-swatches i { width: 3rem; height: 3rem; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.85); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
 @keyframes bl-spin { to { transform: rotate(360deg); } }
 @keyframes bl-in { from { opacity: 0; } }

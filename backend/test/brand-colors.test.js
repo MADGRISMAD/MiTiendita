@@ -136,8 +136,10 @@ test('el tema: claro con principal oscuro y barra oscura; oscuro con principal c
 
 test('con los colores de Mi Tiendita (o los viejos por defecto) no cambia nada; con basura tampoco', async () => {
   const m = await load();
-  assert.equal(m.brandThemeCss('#1E5AA8', '#E08A1E'), '');
-  assert.equal(m.brandThemeCss('#1e5aa8', '#e08a1e'), '');
+  assert.equal(m.brandThemeCss('#33404A', '#D3E65C'), '');
+  assert.equal(m.brandThemeCss('#33404a', '#d3e65c'), '');
+  assert.equal(m.brandThemeCss('#1E5AA8', '#E08A1E'), '', 'el azul y ámbar de antes tampoco es una marca');
+  assert.notEqual(m.brandThemeCss('#1E5AA8', '#F0A39E'), '', 'pero un azul elegido por la tienda se respeta');
   assert.equal(m.brandThemeCss('#1F4D3A', '#C4A574'), '', 'el verde que el servidor guardaba por defecto no es una marca');
   assert.equal(m.brandThemeCss('', ''), '');
   assert.equal(m.brandThemeCss(undefined, null), '');

@@ -139,17 +139,17 @@ onMounted(load);
 .dd { display: flex; flex-direction: column; width: min(100%, 52rem); max-height: 92vh; overflow: hidden; border-radius: 1rem; background: var(--timber-panel, #fff); color: var(--timber-ink, #1a1a1a); }
 .dd-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1rem 1.1rem 0.6rem; }
 .dd-head h2 { margin: 0 0 0.2rem; font-size: 1.15rem; }
-.dd-head p { margin: 0; font-size: 0.86rem; color: var(--timber-muted, #64748b); }
+.dd-head p { margin: 0; font-size: 0.86rem; color: var(--timber-muted, #5a666e); }
 .dd-head p.dd-err { color: var(--timber-danger, #b3261e); }
 .dd-x { border: 0; background: none; font-size: 1.6rem; line-height: 1; cursor: pointer; color: inherit; }
 .dd-note { margin: 0 1.1rem 0.5rem; padding: 0.5rem 0.7rem; border-radius: 0.7rem; background: var(--timber-surface, #f1f5f9); font-size: 0.85rem; font-weight: 600; }
 .dd-list { display: grid; gap: 0.8rem; margin: 0; padding: 0.4rem 1.1rem 1.1rem; overflow-y: auto; list-style: none; }
 .dd-pair { display: grid; gap: 0.5rem; padding: 0.8rem; border: 1px solid var(--timber-line, #e3e8f0); border-radius: 0.9rem; }
-.dd-why { margin: 0; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--timber-muted, #64748b); }
+.dd-why { margin: 0; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--timber-muted, #5a666e); }
 .dd-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
 .dd-item { display: grid; align-content: start; gap: 0.3rem; min-width: 0; padding: 0.7rem; border-radius: 0.7rem; background: var(--timber-surface, #f8fafc); }
 .dd-item strong { overflow-wrap: anywhere; }
-.dd-item small { font-size: 0.78rem; color: var(--timber-muted, #64748b); }
+.dd-item small { font-size: 0.78rem; color: var(--timber-muted, #5a666e); }
 .dd-code { font-family: ui-monospace, monospace; font-size: 0.95rem; font-weight: 800; word-break: break-all; }
 .dd-code.digit, .dd-code.length { color: var(--timber-danger, #b3261e); }
 .dd-status.ok { color: #2e7d4f; font-weight: 700; }

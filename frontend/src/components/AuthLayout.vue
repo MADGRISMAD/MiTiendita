@@ -75,10 +75,7 @@ defineProps({
   gap: 2rem;
   padding: 2.25rem 2.5rem;
   color: #fff;
-  background:
-    radial-gradient(ellipse 70% 45% at 10% 10%, rgba(224, 138, 30, 0.28), transparent 60%),
-    radial-gradient(ellipse 60% 50% at 95% 95%, rgba(91, 154, 232, 0.35), transparent 60%),
-    linear-gradient(160deg, #0a1a30 0%, #123056 45%, #1e5aa8 100%);
+  background: #1b2227;
 }
 .auth-logo {
   display: inline-flex;
@@ -119,8 +116,8 @@ defineProps({
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: rgba(240, 169, 74, 0.22);
-  color: #f0a94a;
+  background: rgba(211, 230, 92, 0.18);
+  color: #d3e65c;
   font-size: 0.8rem;
   font-weight: 800;
 }

@@ -1,27 +1,26 @@
 /**
  * Machote HTML de correos Mi Tiendita — un solo diseño para todos los envíos.
- * Colores alineados al POS (azul #1e5aa8 / topbar #123056).
+ * Colores alineados al POS (grafito #33404a / topbar #1b2227).
  */
 const { escapeHtml } = require('./html');
 
 const BRAND = {
   name: 'Mi Tiendita',
-  accent: '#e08a1e',
-  primary: '#1e5aa8',
-  topbar: '#123056',
-  ink: '#1a2332',
-  muted: '#64748b',
-  surface: '#eef1f6',
+  accent: '#d3e65c',
+  primary: '#33404a',
+  topbar: '#1b2227',
+  ink: '#1b2227',
+  muted: '#5a666e',
+  surface: '#eceff1',
   panel: '#ffffff',
-  line: 'rgba(26,35,50,0.10)',
+  line: 'rgba(27,34,39,0.10)',
   success: '#2e7d32',
   successSoft: '#e8f5e9',
 };
 
 function wordmark(onDark) {
-  const mi = onDark ? '#f0a94a' : BRAND.accent;
-  const rest = onDark ? '#ffffff' : BRAND.primary;
-  return `<span style="font-weight:800;letter-spacing:-0.03em;white-space:nowrap"><span style="color:${mi}">Mi</span><span style="color:${rest}"> Tiendita</span></span>`;
+  const color = onDark ? '#ffffff' : BRAND.ink;
+  return `<span style="font-weight:800;letter-spacing:-0.03em;white-space:nowrap;color:${color}">Mi Tiendita</span>`;
 }
 
 /** Botón principal + enlace de respaldo */

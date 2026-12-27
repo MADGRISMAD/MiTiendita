@@ -80,7 +80,7 @@ defineExpose({ reload: load });
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--timber-accent);
+  color: var(--timber-accent-text);
 }
 h3 {
   margin: 0.15rem 0 0;

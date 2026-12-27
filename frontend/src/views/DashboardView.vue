@@ -885,7 +885,7 @@ const profitNote = computed(() => {
   return profit.value.coverage >= 0.995 ? m : `${m} · ${Math.round(profit.value.coverage * 100)}% con costo`;
 });
 
-const CAT_COLORS = ["#1E5AA8", "#E08A1E", "#2E9E6B", "#C2417A", "#7A5AC8", "#1D9BB5", "#B8862B", "#D2553C", "#5B8F2E", "#64748B"];
+const CAT_COLORS = ["#33404A", "#A9BE35", "#2E9E6B", "#C2417A", "#7A5AC8", "#1D9BB5", "#B8862B", "#D2553C", "#5B8F2E", "#64748B"];
 const cats = computed(() => {
   const map = new Map();
   let total = 0;
@@ -1577,9 +1577,7 @@ onMounted(async () => {
   gap: 0.75rem;
   padding: 1rem;
   border-radius: 1.1rem;
-  background:
-    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--timber-accent, #e08a1e) 22%, transparent), transparent 55%),
-    linear-gradient(150deg, color-mix(in srgb, var(--timber-brand) 78%, black), var(--timber-brand) 60%, color-mix(in srgb, var(--timber-brand) 85%, white));
+  background: var(--timber-brand);
   color: #fff;
   box-shadow: var(--timber-shadow);
   transition: opacity 0.2s ease;
@@ -1742,7 +1740,7 @@ onMounted(async () => {
   background: color-mix(in srgb, var(--timber-primary) 72%, var(--timber-panel));
   transition: height 0.35s ease;
 }
-.col.peak .bar { background: var(--timber-accent, #e08a1e); }
+.col.peak .bar { background: color-mix(in srgb, var(--timber-accent) 82%, var(--timber-ink)); }
 .col.on .bar { background: var(--timber-primary); }
 .col-lbl {
   display: grid;
@@ -1826,7 +1824,7 @@ onMounted(async () => {
 .top-line b { flex-shrink: 0; font-weight: 800; font-variant-numeric: tabular-nums; }
 .meter { height: 0.35rem; overflow: hidden; border-radius: 999px; background: var(--timber-surface); }
 .meter i { display: block; height: 100%; border-radius: inherit; background: var(--timber-primary); }
-.top li:nth-child(-n + 3) .meter i { background: var(--timber-accent, #e08a1e); }
+.top li:nth-child(-n + 3) .meter i { background: color-mix(in srgb, var(--timber-accent) 82%, var(--timber-ink)); }
 .top small { font-size: 0.76rem; color: var(--timber-muted); }
 
 /* Mapa de calor */

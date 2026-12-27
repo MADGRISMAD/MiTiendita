@@ -429,9 +429,7 @@ onUnmounted(() => clearInterval(timer));
   grid-template-areas: "top" "body" "dock";
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
-  background:
-    radial-gradient(ellipse 70% 45% at 100% 0%, color-mix(in srgb, var(--timber-primary) 10%, transparent), transparent 55%),
-    var(--timber-surface);
+  background: var(--timber-surface);
   font-family: var(--font-sans);
   color: var(--timber-ink);
 }
@@ -508,7 +506,7 @@ onUnmounted(() => clearInterval(timer));
   font-size: 0.95rem;
   letter-spacing: -0.03em;
   text-transform: none;
-  color: color-mix(in srgb, var(--timber-topbar-text) 62%, #7eb0e8);
+  color: color-mix(in srgb, var(--timber-topbar-text) 62%, #8b9aa4);
   font-weight: 700;
 }
 .brand-venue {
@@ -693,7 +691,7 @@ onUnmounted(() => clearInterval(timer));
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: rgba(10, 18, 32, 0.5);
+  background: rgba(11, 15, 18, 0.5);
   display: flex;
   align-items: flex-start;
   justify-content: flex-end;

@@ -8,10 +8,13 @@
 //    más claro que el principal.
 //  · Tema oscuro: los mismos tonos, aclarados, para que nada quede oscuro sobre oscuro (ni claro sobre claro).
 
-export const DEFAULT_PRIMARY = "#1E5AA8";
-export const DEFAULT_ACCENT = "#E08A1E";
-// Valores por defecto que el servidor guardaba antes: tampoco cuentan como una marca elegida.
-const LEGACY_PAIR = ["#1F4D3A", "#C4A574"];
+export const DEFAULT_PRIMARY = "#33404A";
+export const DEFAULT_ACCENT = "#D3E65C";
+// Valores por defecto de antes, que siguen guardados en muchas tiendas: tampoco cuentan como una marca elegida.
+const LEGACY_PAIRS = [
+  ["#1F4D3A", "#C4A574"],
+  ["#1E5AA8", "#E08A1E"],
+];
 
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 const MIN_CONTRAST_WHITE = 4.5; // texto blanco sobre el color principal (WCAG AA)
@@ -170,7 +173,7 @@ export function isDefaultPalette(primary, accent) {
   const p = String(primary || "").toUpperCase();
   const a = String(accent || "").toUpperCase();
   if (!p || !a) return true;
-  return (p === DEFAULT_PRIMARY && a === DEFAULT_ACCENT) || (p === LEGACY_PAIR[0] && a === LEGACY_PAIR[1]);
+  return [[DEFAULT_PRIMARY, DEFAULT_ACCENT], ...LEGACY_PAIRS].some(([dp, da]) => p === dp && a === da);
 }
 
 const rgba = (rgb, a) => `rgba(${rgb.map(Math.round).join(", ")}, ${a})`;

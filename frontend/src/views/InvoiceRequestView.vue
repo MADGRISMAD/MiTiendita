@@ -304,17 +304,14 @@ onMounted(load);
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
   font-family: var(--font-sans, "Figtree", system-ui, sans-serif);
-  color: #f0f4fa;
+  color: #eef2f4;
 }
 
 .atmosphere {
   position: fixed;
   inset: 0;
   z-index: 0;
-  background:
-    radial-gradient(ellipse 80% 50% at 12% 8%, rgba(224, 138, 30, 0.28), transparent 55%),
-    radial-gradient(ellipse 60% 45% at 92% 88%, rgba(30, 90, 168, 0.45), transparent 50%),
-    linear-gradient(160deg, #0a1a30 0%, #123056 45%, #1e5aa8 100%);
+  background: #1b2227;
 }
 
 .frame {
@@ -355,7 +352,7 @@ onMounted(load);
 
 .panel {
   background: #fff;
-  color: #1a2332;
+  color: #1b2227;
   border-radius: 1.25rem;
   padding: 1.15rem 1rem 1.25rem;
   box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
@@ -367,7 +364,7 @@ onMounted(load);
   gap: 0.65rem;
   min-height: 10rem;
   text-align: center;
-  color: #64748b;
+  color: #5a666e;
   font-weight: 600;
 }
 .state p { margin: 0; }
@@ -375,8 +372,8 @@ onMounted(load);
   width: 1.6rem;
   height: 1.6rem;
   border-radius: 50%;
-  border: 2.5px solid #e7f0fb;
-  border-top-color: #1e5aa8;
+  border: 2.5px solid #e4eaed;
+  border-top-color: #33404a;
   animation: spin 0.7s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -384,7 +381,7 @@ onMounted(load);
 .fail-title {
   font-size: 1.1rem;
   font-weight: 800;
-  color: #1a2332;
+  color: #1b2227;
 }
 
 .receipt {
@@ -399,7 +396,7 @@ onMounted(load);
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #1e5aa8;
+  color: #33404a;
 }
 .receipt-row {
   margin-top: 0.35rem;
@@ -409,20 +406,20 @@ onMounted(load);
   gap: 0.75rem;
   font-size: 0.95rem;
   font-weight: 600;
-  color: #64748b;
+  color: #5a666e;
 }
 .receipt-row strong {
   font-size: 1.35rem;
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: #1a2332;
+  color: #1b2227;
 }
 .toggle {
   margin-top: 0.55rem;
   border: none;
   background: transparent;
   padding: 0;
-  color: #1e5aa8;
+  color: #33404a;
   font: inherit;
   font-size: 0.82rem;
   font-weight: 700;
@@ -443,11 +440,11 @@ onMounted(load);
   gap: 0.75rem;
   font-size: 0.86rem;
   font-weight: 600;
-  color: #1a2332;
+  color: #1b2227;
 }
 .items em {
   font-style: normal;
-  color: #64748b;
+  color: #5a666e;
   font-variant-numeric: tabular-nums;
 }
 
@@ -491,12 +488,12 @@ onMounted(load);
 }
 .success p {
   margin: 0;
-  color: #64748b;
+  color: #5a666e;
   font-size: 0.92rem;
   line-height: 1.45;
   max-width: 22rem;
 }
-.success strong { color: #1a2332; }
+.success strong { color: #1b2227; }
 
 .facts {
   width: 100%;
@@ -518,7 +515,7 @@ onMounted(load);
   margin: 0;
   font-size: 0.75rem;
   font-weight: 700;
-  color: #64748b;
+  color: #5a666e;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   padding-top: 0.12rem;
@@ -527,7 +524,7 @@ onMounted(load);
   margin: 0;
   font-size: 0.92rem;
   font-weight: 700;
-  color: #1a2332;
+  color: #1b2227;
   word-break: break-word;
 }
 
@@ -538,7 +535,7 @@ onMounted(load);
 }
 .form-intro p {
   margin: 0.35rem 0 0;
-  color: #64748b;
+  color: #5a666e;
   font-size: 0.88rem;
   line-height: 1.4;
 }
@@ -559,7 +556,7 @@ onMounted(load);
   font: inherit;
   font-size: 1rem;
   font-weight: 600;
-  color: #1a2332;
+  color: #1b2227;
   background: #fff;
   appearance: none;
   -webkit-appearance: none;
@@ -572,9 +569,9 @@ onMounted(load);
 }
 .field input:focus,
 .field select:focus {
-  outline: 2px solid rgba(30, 90, 168, 0.35);
+  outline: 2px solid rgba(51, 64, 74, 0.35);
   outline-offset: 1px;
-  border-color: #1e5aa8;
+  border-color: #33404a;
 }
 .row-2 {
   display: grid;
@@ -606,14 +603,14 @@ onMounted(load);
 .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .btn.primary {
   border: none;
-  background: #1e5aa8;
+  background: #33404a;
   color: #fff;
-  box-shadow: 0 10px 22px rgba(30, 90, 168, 0.28);
+  box-shadow: 0 10px 22px rgba(51, 64, 74, 0.28);
 }
 .btn.ghost {
   border: 1px solid rgba(26, 35, 50, 0.14);
   background: #fff;
-  color: #1a2332;
+  color: #1b2227;
 }
 .success .btn.ghost { margin-top: 0.35rem; max-width: 16rem; }
 

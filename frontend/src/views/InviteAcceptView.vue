@@ -100,7 +100,7 @@ async function accept() {
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  background: linear-gradient(155deg, #1a2e26, #3d4f42);
+  background: #1b2227;
   font-family: var(--font-sans);
 }
 .invite-panel {
@@ -111,12 +111,12 @@ async function accept() {
   padding: 1.5rem;
 }
 .logo { width: 3rem; height: 3rem; border-radius: .7rem; }
-h1 { font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; margin: .75rem 0 .35rem; color: #1e5aa8; }
+h1 { font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; margin: .75rem 0 .35rem; color: #33404a; }
 .meta { color: #66706a; font-size: .9rem; }
 form { display: grid; gap: .65rem; margin-top: 1rem; }
 label { display: grid; gap: .25rem; font-size: .85rem; font-weight: 500; }
 input { border: 1px solid #cdd5cf; border-radius: .45rem; padding: .6rem; font: inherit; }
-.btn { background: #1e5aa8; color: #fff; border: none; border-radius: .5rem; padding: .7rem; font-weight: 600; cursor: pointer; }
+.btn { background: #33404a; color: #fff; border: none; border-radius: .5rem; padding: .7rem; font-weight: 600; cursor: pointer; }
 .err { color: #b42318; }
 .ok { color: #1b5e20; }
 </style>

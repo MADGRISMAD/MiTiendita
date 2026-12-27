@@ -304,8 +304,8 @@ async function finish() {
 
 <style scoped>
 .setup-shell {
-  --primary: #1e5aa8;
-  --accent: #e08a1e;
+  --primary: #33404a;
+  --accent: #d3e65c;
   position: relative;
   min-height: 100vh;
   display: flex;
@@ -313,16 +313,13 @@ async function finish() {
   justify-content: center;
   padding: 2rem 1rem;
   font-family: var(--font-sans);
-  color: #1a2332;
+  color: #1b2227;
 }
 
 .setup-atmosphere {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(224, 138, 30, 0.28), transparent 55%),
-    radial-gradient(ellipse 70% 50% at 90% 80%, rgba(30, 90, 168, 0.35), transparent 50%),
-    linear-gradient(160deg, #eef1f6 0%, #e4ebf4 45%, #d8e2ee 100%);
+  background: #d2d8dc;
   animation: drift 14s ease-in-out infinite alternate;
 }
 
@@ -338,7 +335,7 @@ async function finish() {
   max-width: 34rem;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(30, 90, 168, 0.12);
+  border: 1px solid rgba(51, 64, 74, 0.12);
   border-radius: 1.25rem;
   padding: 1.75rem 1.5rem 1.5rem;
   box-shadow: 0 24px 60px rgba(18, 32, 56, 0.12);
@@ -367,7 +364,7 @@ async function finish() {
   font-size: 0.78rem;
   letter-spacing: -0.03em;
   text-transform: none;
-  color: var(--primary, #1e5aa8);
+  color: var(--primary, #33404a);
   font-weight: 600;
   margin: 0;
 }
@@ -383,14 +380,14 @@ async function finish() {
 
 .progress-track {
   height: 0.35rem;
-  background: rgba(30, 90, 168, 0.12);
+  background: rgba(51, 64, 74, 0.12);
   border-radius: 999px;
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary, #1e5aa8), var(--accent, #e08a1e));
+  background: var(--primary, #33404a);
   transition: width 0.35s ease;
 }
 
@@ -425,8 +422,8 @@ async function finish() {
 
 .feature-list li {
   padding: 0.7rem 0.85rem;
-  background: rgba(30, 90, 168, 0.06);
-  border-left: 3px solid var(--accent, #e08a1e);
+  background: rgba(51, 64, 74, 0.06);
+  border-left: 3px solid var(--accent, #d3e65c);
   border-radius: 0 0.5rem 0.5rem 0;
   font-size: 0.92rem;
 }
@@ -455,15 +452,15 @@ async function finish() {
   padding: 0.7rem 0.8rem;
   font: inherit;
   background: #fff;
-  color: #1a2332;
+  color: #1b2227;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .field input:focus,
 .field select:focus {
   outline: none;
-  border-color: var(--primary, #1e5aa8);
-  box-shadow: 0 0 0 3px rgba(30, 90, 168, 0.18);
+  border-color: var(--primary, #33404a);
+  box-shadow: 0 0 0 3px rgba(51, 64, 74, 0.18);
 }
 
 .identity-preview {
@@ -473,7 +470,7 @@ async function finish() {
   padding: 0.9rem;
   margin-bottom: 1rem;
   border-radius: 0.75rem;
-  border: 2px solid var(--primary, #1e5aa8);
+  border: 2px solid var(--primary, #33404a);
   background: #fff;
 }
 
@@ -511,7 +508,7 @@ async function finish() {
   margin-top: 0.5rem;
   padding: 0.9rem 1rem;
   border-radius: 0.75rem;
-  background: rgba(30, 90, 168, 0.07);
+  background: rgba(51, 64, 74, 0.07);
 }
 
 .summary-card h3 {
@@ -519,7 +516,7 @@ async function finish() {
   font-size: 0.9rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--primary, #1e5aa8);
+  color: var(--primary, #33404a);
 }
 
 .summary-card dl {
@@ -547,7 +544,7 @@ async function finish() {
 
 .brand-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin: 0; font-size: 0.88rem; color: #3a433d; }
 .brand-row i { width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }
-.brand-reset { margin-left: auto; border: none; background: none; color: var(--primary, #1e5aa8); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
+.brand-reset { margin-left: auto; border: none; background: none; color: var(--primary, #33404a); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
 .brand-note { margin: 0; font-size: 0.86rem; color: #7a5a1a; }
 .seed-check {
   display: flex;
@@ -577,7 +574,7 @@ async function finish() {
   gap: 0.75rem;
   margin-top: 1.35rem;
   padding-top: 1rem;
-  border-top: 1px solid rgba(30, 90, 168, 0.1);
+  border-top: 1px solid rgba(51, 64, 74, 0.1);
 }
 
 .spacer {
@@ -596,7 +593,7 @@ async function finish() {
 }
 
 .btn-primary {
-  background: var(--primary, #1e5aa8);
+  background: var(--primary, #33404a);
   color: #f7f4ef;
 }
 
@@ -615,7 +612,7 @@ async function finish() {
 }
 
 .btn-ghost:hover:not(:disabled) {
-  background: rgba(30, 90, 168, 0.08);
+  background: rgba(51, 64, 74, 0.08);
 }
 
 @media (max-width: 480px) {

@@ -350,7 +350,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .pt {
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --pt-accent: var(--timber-accent, #e08a1e);
+  --pt-accent: var(--timber-accent, #d3e65c);
   position: relative;
   z-index: 1;
   padding: 3rem 0 5rem;

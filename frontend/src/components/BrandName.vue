@@ -16,6 +16,6 @@ defineProps({
   letter-spacing: -0.04em;
   white-space: nowrap;
 }
-.light { color: var(--timber-ink, #1b2227); }
+.light { color: inherit; } /* toma el color de su panel: algunos son claros también en tema oscuro */
 .dark { color: #ffffff; }
 </style>

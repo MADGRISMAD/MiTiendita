@@ -178,7 +178,7 @@ function close() {
 .bp-err { margin: 0.5rem 1.25rem 0; color: #c0392b; font-weight: 600; }
 .bp-acts { display: flex; justify-content: flex-end; gap: 0.6rem; padding: 0.9rem 1.25rem 1.1rem; }
 .bp-btn { min-height: 42px; padding: 0 1.1rem; border-radius: 10px; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); background: transparent; color: inherit; font-weight: 700; cursor: pointer; }
-.bp-btn.primary { border-color: transparent; background: var(--timber-primary, #1e5aa8); color: var(--timber-on-primary, #fff); }
+.bp-btn.primary { border-color: transparent; background: var(--timber-primary, #33404a); color: var(--timber-on-primary, #fff); }
 .bp-btn:disabled { opacity: 0.5; cursor: default; }
 @media (max-width: 560px) {
   .bp-row { grid-template-columns: 1fr 1fr; }

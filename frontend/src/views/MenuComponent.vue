@@ -7634,8 +7634,8 @@ html[data-theme="dark"] .avatar {
 .dup-link { color: var(--timber-primary) !important; }
 .btn.magic-btn {
   border-color: transparent;
-  background: linear-gradient(120deg, var(--timber-primary), color-mix(in srgb, var(--timber-primary) 55%, #8b5cf6));
-  color: #fff;
+  background: var(--timber-primary);
+  color: var(--timber-on-primary);
   white-space: nowrap;
   box-shadow: 0 4px 12px color-mix(in srgb, var(--timber-primary) 25%, transparent);
 }
@@ -7872,7 +7872,7 @@ html[data-theme="dark"] .avatar {
 .product-banner {
   position: relative;
   height: 9.5rem;
-  background: linear-gradient(160deg, var(--timber-topbar) 0%, var(--timber-brand) 70%, color-mix(in srgb, var(--timber-brand) 85%, white) 100%);
+  background: var(--timber-brand);
   overflow: hidden;
 }
 .product-banner img {

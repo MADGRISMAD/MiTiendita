@@ -1370,9 +1370,7 @@ onMounted(async () => {
   align-items: center;
   gap: 0.8rem;
   padding: 1rem 1.1rem 0.85rem;
-  background:
-    radial-gradient(120% 160% at 100% 0%, color-mix(in srgb, var(--timber-accent) 20%, transparent), transparent 60%),
-    linear-gradient(135deg, color-mix(in srgb, var(--timber-primary) 12%, var(--timber-panel)), var(--timber-panel));
+  background: var(--timber-primary-soft);
   border-bottom: 1px solid var(--timber-line);
 }
 .mg-badge {
@@ -1382,8 +1380,8 @@ onMounted(async () => {
   display: grid;
   place-items: center;
   border-radius: 0.95rem;
-  background: linear-gradient(135deg, var(--timber-primary), color-mix(in srgb, var(--timber-accent) 75%, var(--timber-primary)));
-  color: #fff;
+  background: var(--timber-primary);
+  color: var(--timber-on-primary);
   box-shadow: 0 8px 18px color-mix(in srgb, var(--timber-primary) 30%, transparent);
 }
 .mg-title { flex: 1; min-width: 0; }
@@ -1863,7 +1861,7 @@ onMounted(async () => {
 .mg-btn:not(.primary):hover:not(:disabled) { background: var(--timber-panel-elevated); }
 .mg-btn.primary {
   border-color: transparent;
-  background: linear-gradient(135deg, var(--timber-primary), color-mix(in srgb, var(--timber-primary) 70%, var(--timber-accent)));
+  background: var(--timber-primary);
   color: var(--timber-on-primary);
   box-shadow: 0 8px 20px color-mix(in srgb, var(--timber-primary) 25%, transparent);
 }

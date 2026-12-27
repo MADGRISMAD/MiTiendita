@@ -2,33 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Retail POS palette — azul + ámbar (estilo Mr Tienda, sin WinForms) */
+/* Paleta de Mi Tiendita — lámina de cortina: grafito, gris y verde limón. El limón es solo para fondos y detalles: como texto usar --timber-accent-text */
 :root,
 html[data-theme="light"] {
-  --timber-primary: #1e5aa8;
-  --timber-primary-soft: #e7f0fb;
-  --timber-accent: #e08a1e;
-  --timber-ink: #1a2332;
-  --timber-muted: #64748b;
-  --timber-line: rgba(26, 35, 50, 0.1);
-  --timber-surface: #eef1f6;
+  --timber-primary: #33404a;
+  --timber-primary-soft: #e4eaed;
+  --timber-accent: #d3e65c;
+  --timber-accent-text: color-mix(in srgb, var(--timber-accent) 40%, var(--timber-ink));
+  --timber-ink: #1b2227;
+  --timber-muted: #5a666e;
+  --timber-line: rgba(27, 34, 39, 0.13);
+  --timber-surface: #eceff1;
   --timber-panel: #ffffff;
-  --timber-panel-elevated: #f7f9fc;
-  --timber-topbar: #123056;
-  --timber-topbar-text: #f0f4fa;
+  --timber-panel-elevated: #f6f8f9;
+  --timber-topbar: #1b2227;
+  --timber-topbar-text: #eef2f4;
   --timber-dock: #ffffff;
-  --timber-dock-text: #5b6b7c;
+  --timber-dock-text: #56626a;
   --timber-danger: #c62828;
   --timber-danger-soft: #fdecea;
   --timber-success: #2e7d32;
   --timber-success-soft: #e8f5e9;
   --timber-warning: #e65100;
   --timber-warning-soft: #fff3e0;
-  --timber-free: #1e5aa8;
+  --timber-free: #33404a;
   --timber-busy: #c62828;
   --timber-on-primary: #ffffff;
-  --timber-brand: #1e5aa8; /* superficies con texto blanco */
-  --timber-shadow: 0 1px 2px rgba(18, 32, 56, 0.05), 0 12px 28px rgba(18, 32, 56, 0.08);
+  --timber-brand: #33404a; /* superficies con texto blanco */
+  --timber-shadow: 0 1px 2px rgba(20, 28, 34, 0.05), 0 12px 28px rgba(20, 28, 34, 0.08);
   --timber-radius: 1rem;
   --font-sans: "Figtree", "Segoe UI", system-ui, sans-serif;
   --font-display: "Figtree", "Segoe UI", system-ui, sans-serif;
@@ -36,29 +37,30 @@ html[data-theme="light"] {
 }
 
 html[data-theme="dark"] {
-  --timber-primary: #5b9ae8;
-  --timber-primary-soft: rgba(91, 154, 232, 0.16);
-  --timber-accent: #f0a94a;
-  --timber-ink: #e8eef6;
-  --timber-muted: #9aabbf;
-  --timber-line: rgba(232, 238, 246, 0.12);
-  --timber-surface: #0c121c;
-  --timber-panel: #151d2a;
-  --timber-panel-elevated: #1c2636;
-  --timber-topbar: #0a1220;
-  --timber-topbar-text: #e8eef6;
-  --timber-dock: #121a27;
-  --timber-dock-text: #9aabbf;
+  --timber-primary: #bccad2;
+  --timber-primary-soft: rgba(188, 202, 210, 0.16);
+  --timber-accent: #d3e65c;
+  --timber-accent-text: var(--timber-accent);
+  --timber-ink: #e8edf0;
+  --timber-muted: #a2afb7;
+  --timber-line: rgba(232, 237, 240, 0.12);
+  --timber-surface: #0f1417;
+  --timber-panel: #192025;
+  --timber-panel-elevated: #222b31;
+  --timber-topbar: #0b0f12;
+  --timber-topbar-text: #e8edf0;
+  --timber-dock: #141a1e;
+  --timber-dock-text: #a2afb7;
   --timber-danger: #f97066;
   --timber-danger-soft: rgba(249, 112, 102, 0.16);
   --timber-success: #6ce9a6;
   --timber-success-soft: rgba(108, 233, 166, 0.14);
   --timber-warning: #fdb022;
   --timber-warning-soft: rgba(253, 176, 34, 0.16);
-  --timber-free: #5b9ae8;
+  --timber-free: #bccad2;
   --timber-busy: #e4574d;
-  --timber-on-primary: #0a1220;
-  --timber-brand: #1e5aa8;
+  --timber-on-primary: #0f1417;
+  --timber-brand: #33404a;
   --timber-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 16px 40px rgba(0, 0, 0, 0.4);
   color-scheme: dark;
 }
@@ -121,9 +123,7 @@ textarea {
 }
 
 .timber-waitlist-bg {
-  background:
-    radial-gradient(ellipse 70% 50% at 20% 20%, rgba(224, 138, 30, 0.18), transparent 55%),
-    linear-gradient(155deg, var(--timber-topbar) 0%, color-mix(in srgb, var(--timber-topbar) 55%, var(--timber-brand)) 55%, var(--timber-brand) 100%);
+  background: var(--timber-topbar);
 }
 
 .t-page {
@@ -213,7 +213,7 @@ textarea {
 }
 
 .t-badge.st-pending { background: var(--timber-warning-soft); color: var(--timber-warning); }
-.t-badge.st-preparing { background: color-mix(in srgb, var(--timber-accent) 22%, transparent); color: var(--timber-accent); }
+.t-badge.st-preparing { background: color-mix(in srgb, var(--timber-accent) 22%, transparent); color: var(--timber-accent-text); }
 .t-badge.st-ready { background: var(--timber-primary-soft); color: var(--timber-primary); }
 .t-badge.st-served { background: var(--timber-success-soft); color: var(--timber-success); }
 .t-badge.st-cancelled { background: var(--timber-danger-soft); color: var(--timber-danger); }
@@ -246,7 +246,7 @@ textarea {
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(10, 18, 32, 0.5);
+  background: rgba(11, 15, 18, 0.5);
   backdrop-filter: blur(6px);
   animation: t-fade-up 0.2s ease;
 }

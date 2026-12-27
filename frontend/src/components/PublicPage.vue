@@ -110,9 +110,7 @@ const homeRoute = computed(() => homeForRole());
 }
 
 .pub-hero {
-  background:
-    radial-gradient(60rem 18rem at 85% -40%, color-mix(in srgb, var(--timber-accent) 38%, transparent), transparent),
-    linear-gradient(160deg, var(--timber-topbar), color-mix(in srgb, var(--timber-primary) 55%, var(--timber-topbar)));
+  background: var(--timber-brand);
   color: var(--timber-topbar-text);
   padding: 2.6rem 0 3.4rem;
 }

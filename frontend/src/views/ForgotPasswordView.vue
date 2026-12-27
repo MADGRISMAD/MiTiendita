@@ -74,10 +74,7 @@ async function submit() {
 .auth-atmosphere {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse 70% 50% at 12% 18%, rgba(224, 138, 30, 0.22), transparent 55%),
-    radial-gradient(ellipse 55% 40% at 88% 78%, rgba(30, 90, 168, 0.4), transparent 50%),
-    linear-gradient(155deg, #0a1a30 0%, #123056 42%, #1e5aa8 100%);
+  background: #1b2227;
 }
 .auth-panel {
   position: relative;
@@ -99,10 +96,10 @@ async function submit() {
   font-size: 1.9rem;
   letter-spacing: -0.03em;
   margin: 0;
-  color: var(--timber-primary, #1e5aa8);
+  color: var(--timber-primary, #33404a);
   font-weight: 800;
 }
-.brand-tagline { margin: 0.4rem 0 0; color: var(--timber-muted, #64748b); font-size: 0.92rem; }
+.brand-tagline { margin: 0.4rem 0 0; color: var(--timber-muted, #5a666e); font-size: 0.92rem; }
 .auth-heading { font-size: 1.05rem; font-weight: 600; margin: 0 0 1rem; }
 .auth-form { display: grid; gap: 0.9rem; }
 .field { display: grid; gap: 0.35rem; font-size: 0.85rem; font-weight: 500; }
@@ -118,8 +115,8 @@ async function submit() {
 }
 .field input:focus {
   outline: none;
-  border-color: var(--timber-primary, #1e5aa8);
-  box-shadow: 0 0 0 3px rgba(30, 90, 168, 0.25);
+  border-color: var(--timber-primary, #33404a);
+  box-shadow: 0 0 0 3px rgba(51, 64, 74, 0.25);
 }
 .field input::placeholder {
   color: var(--timber-muted, #94a3b8);
@@ -137,7 +134,7 @@ async function submit() {
   border: none;
   border-radius: 0.7rem;
   padding: 0.8rem;
-  background: var(--timber-primary, #1e5aa8);
+  background: var(--timber-primary, #33404a);
   color: #fff;
   font: inherit;
   font-weight: 600;
@@ -147,7 +144,7 @@ async function submit() {
 .btn-primary:hover:not(:disabled) { filter: brightness(0.82); }
 .btn-primary:active:not(:disabled) { filter: brightness(0.72); }
 .btn-primary:focus-visible {
-  outline: 2px solid var(--timber-primary, #1e5aa8);
+  outline: 2px solid var(--timber-primary, #33404a);
   outline-offset: 2px;
 }
 .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
@@ -158,7 +155,7 @@ async function submit() {
   display: block;
   text-align: center;
   margin-top: 0.75rem;
-  color: var(--timber-primary, #1e5aa8);
+  color: var(--timber-primary, #33404a);
   font-weight: 600;
   font-size: 0.9rem;
   text-decoration: none;
@@ -168,7 +165,7 @@ async function submit() {
   text-decoration: underline;
 }
 .auth-link:focus-visible {
-  outline: 2px solid var(--timber-primary, #1e5aa8);
+  outline: 2px solid var(--timber-primary, #33404a);
   outline-offset: 3px;
   border-radius: 0.3rem;
 }

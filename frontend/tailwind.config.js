@@ -8,10 +8,10 @@ export default {
     extend: {
       colors: {
         timber: {
-          primary: "#1E5AA8",
-          accent: "#E08A1E",
-          surface: "#EEF1F6",
-          ink: "#1A2332",
+          primary: "#33404A",
+          accent: "#D3E65C",
+          surface: "#ECEFF1",
+          ink: "#1B2227",
         },
       },
       fontFamily: {
