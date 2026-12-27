@@ -321,15 +321,15 @@
       <!-- ============ Bitácora ============ -->
       <section v-else-if="tab === 'bitacora' && isAdmin" class="sec" :class="{ 'adm-loading': loading.activity }">
         <form class="log-filters" @submit.prevent="loadActivity">
-          <label>Desde <input v-model="logFilters.from" type="date" class="inp" /></label>
-          <label>Hasta <input v-model="logFilters.to" type="date" class="inp" /></label>
+          <label>Desde <input v-model="logFilters.from" type="date" class="adm-inp" /></label>
+          <label>Hasta <input v-model="logFilters.to" type="date" class="adm-inp" /></label>
           <label>
             Tipo
-            <select v-model="logFilters.group" class="inp">
+            <select v-model="logFilters.group" class="adm-inp">
               <option v-for="g in LOG_GROUPS" :key="g.id" :value="g.id">{{ g.label }}</option>
             </select>
           </label>
-          <label>Usuario <input v-model.trim="logFilters.user" type="text" class="inp" placeholder="Todos" /></label>
+          <label>Usuario <input v-model.trim="logFilters.user" type="text" class="adm-inp" placeholder="Todos" /></label>
           <button type="submit" class="adm-btn primary">Filtrar</button>
           <button type="button" class="adm-btn" :disabled="!activity.length" @click="exportActivity">CSV</button>
         </form>
@@ -689,6 +689,7 @@ import StocktakePanel from "../components/StocktakePanel.vue";
 import PosIcon from "../components/PosIcon.js";
 import { apiService } from "../apiService";
 import { venueStore, fetchVenueSettings } from "../venueStore";
+import { formatStoreDate, storeClock, toStoreWall } from "../storeTime";
 import { hasRole } from "../authStore";
 import { unitOf } from "../bulk";
 import { errText, fold, hueStyle, initials, money } from "../textUtils";
@@ -787,7 +788,7 @@ function monthOf(value) {
 }
 function clock(value) {
   const d = toDate(value);
-  return d ? d.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" }) : "";
+  return d ? storeClock(d, venueStore.timezone) : "";
 }
 function digitsOf(phone) {
   const d = String(phone || "").replace(/\D/g, "");
@@ -1248,8 +1249,9 @@ async function removeSupplier() {
 // ---------- Bitácora ----------
 const activityGroups = computed(() => {
   const groups = [];
-  const today = new Date();
-  const yesterday = new Date();
+  // Días y horas de la tienda, no del equipo (igual que en Caja)
+  const today = toStoreWall(new Date(), venueStore.timezone);
+  const yesterday = new Date(today);
   yesterday.setDate(today.getDate() - 1);
   const label = (d) => {
     if (d.toDateString() === today.toDateString()) return "Hoy";
@@ -1258,7 +1260,7 @@ const activityGroups = computed(() => {
     return s.charAt(0).toUpperCase() + s.slice(1);
   };
   for (const row of activity.value) {
-    const d = toDate(row.createdAt);
+    const d = toStoreWall(row.createdAt, venueStore.timezone);
     if (!d) continue;
     const key = d.toDateString();
     let g = groups[groups.length - 1];
@@ -1395,7 +1397,7 @@ function loadActivity() {
 }
 
 function exportActivity() {
-  const rows = activity.value.map((r) => [toDate(r.createdAt)?.toLocaleString("es-MX") || "", r.user || "", r.type, r.message]);
+  const rows = activity.value.map((r) => [formatStoreDate(r.createdAt, venueStore.timezone), r.user || "", r.type, r.message]);
   downloadCsv("bitacora.csv", ["Fecha", "Usuario", "Tipo", "Detalle"], rows);
 }
 
@@ -1416,6 +1418,7 @@ onMounted(() => {
 .sec > * + * { margin-top: 0.75rem; }
 .tool-selects { display: flex; gap: 0.5rem; }
 .tool-selects .adm-inp { min-height: 2.5rem; width: auto; max-width: 15rem; font-size: 0.9rem; }
+@media (max-width: 767.98px) { .tool-selects .adm-inp { font-size: 1rem; } }
 .more-row { display: flex; justify-content: center; }
 
 /* Existencias */
@@ -1632,7 +1635,9 @@ onMounted(() => {
 /* Bitácora */
 .log { display: grid; gap: 1rem; }
 .log-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem; margin-bottom: 1rem; }
-.log-filters label { display: grid; gap: 0.2rem; font-size: 0.78rem; font-weight: 600; opacity: 0.8; }
+.log-filters label { display: grid; gap: 0.2rem; grid-template-columns: minmax(0, 1fr); flex: 0 1 10.5rem; min-width: 0; font-size: 0.82rem; font-weight: 700; color: var(--timber-muted); }
+.log-filters label:has(select) { flex-basis: 13rem; }
+@media (max-width: 767.98px) { .log-filters label, .log-filters label:has(select) { flex: 1 1 40%; } }
 .log-day h3 {
   margin: 0 0 0.4rem;
   font-size: 0.78rem;

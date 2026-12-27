@@ -737,13 +737,16 @@ onMounted(async () => {
 .plan.current::after {
   content: "Tu plan";
   position: absolute;
-  top: 0.85rem;
-  right: 0.9rem;
-  font-size: 0.65rem;
+  top: -0.65rem;
+  right: 1.1rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 0.4rem;
+  background: var(--timber-primary);
+  font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--timber-primary);
+  color: var(--timber-on-primary);
 }
 
 .plan-top {

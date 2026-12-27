@@ -1427,6 +1427,11 @@ onMounted(async () => {
   gap: 0.75rem;
 }
 .rep-title { min-width: 0; }
+@media (min-width: 768px) and (max-width: 1099.98px) {
+  .rep-head { flex-wrap: wrap; }
+  .rep-title { flex: 1 0 100%; }
+  .rep-actions { margin-left: auto; }
+}
 .rep-title h1 {
   margin: 0;
   font-size: 1.35rem;
@@ -1483,7 +1488,8 @@ onMounted(async () => {
 }
 .field { display: grid; gap: 0.3rem; font-size: 0.82rem; font-weight: 700; color: var(--timber-muted); }
 .link {
-  padding: 0;
+  margin: -0.3rem;
+  padding: 0.3rem;
   border: none;
   background: none;
   color: var(--timber-primary);
@@ -1607,7 +1613,7 @@ onMounted(async () => {
   font-weight: 800;
   white-space: nowrap;
 }
-.delta.up b { background: #2e9e6b; }
+.delta.up b { background: #1f7a50; }
 .delta.down b { background: #c2413a; }
 .delta span { opacity: 0.85; }
 .hero-sub { margin: 0.2rem 0 0; font-size: 0.8rem; opacity: 0.75; }
@@ -1765,7 +1771,7 @@ onMounted(async () => {
 }
 .stack i { height: 100%; }
 .stack i + i { box-shadow: -2px 0 0 var(--timber-panel); }
-.m-cash { background: #2e9e6b; color: #fff; }
+.m-cash { background: #1f7a50; color: #fff; }
 .m-card { background: var(--timber-brand); color: #fff; }
 .m-transfer { background: #7a5ac8; color: #fff; }
 .m-other { background: #94a3b8; color: #fff; }

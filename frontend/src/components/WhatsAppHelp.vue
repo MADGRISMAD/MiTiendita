@@ -56,7 +56,7 @@ const href = computed(() =>
   min-height: 2.75rem;
   padding: 0.55rem 1rem;
   border-radius: 0.8rem;
-  background: #1f8f4e;
+  background: #1a7f44;
   color: #fff;
   font-weight: 800;
   text-decoration: none;
@@ -65,7 +65,7 @@ const href = computed(() =>
   background: #187a41;
 }
 .wa-btn:focus-visible {
-  outline: 2px solid #1f8f4e;
+  outline: 2px solid #1a7f44;
   outline-offset: 3px;
 }
 .wa-hours {

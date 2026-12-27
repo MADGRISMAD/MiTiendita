@@ -225,6 +225,7 @@
               v-model="search"
               type="search"
               class="inp"
+              aria-label="Buscar venta por folio, producto o importe"
               placeholder="Folio, producto o importe…"
               autocomplete="off"
             />
@@ -814,7 +815,7 @@ function time(d) {
 function when(d) {
   if (!d) return "";
   if (storeDayKey(d, venueStore.timezone) === storeDayKey(new Date(), venueStore.timezone)) return time(d);
-  return formatStoreDate(d, venueStore.timezone, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  return formatStoreDate(d, venueStore.timezone, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 }
 function folio(o) {
   return String(o?.id || "").slice(-6).toUpperCase();
@@ -1594,7 +1595,7 @@ onUnmounted(() => {
 .sale-main:hover { background: var(--timber-panel-elevated); }
 .sale.void .sale-items,
 .sale.void .sale-total strong { opacity: 0.55; text-decoration: line-through; }
-.sale-when { display: grid; width: 5.4rem; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.sale-when { display: grid; width: 6.8rem; flex-shrink: 0; font-variant-numeric: tabular-nums; }
 .sale-when strong { font-size: 0.92rem; white-space: nowrap; }
 .sale-when small { font-size: 0.72rem; color: var(--timber-muted); font-family: ui-monospace, Menlo, Consolas, monospace; }
 .sale-items { flex: 1 1 auto; min-width: 0; display: grid; gap: 0.1rem; }
@@ -1766,9 +1767,9 @@ onUnmounted(() => {
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
-.bill-face.note { background: color-mix(in srgb, var(--timber-success) 14%, var(--timber-panel)); color: var(--timber-success); }
+.bill-face.note { background: color-mix(in srgb, var(--timber-success) 12%, var(--timber-panel)); color: color-mix(in srgb, var(--timber-success) 80%, var(--timber-ink)); }
 .bill-face.both { background: color-mix(in srgb, var(--timber-primary) 12%, var(--timber-panel)); color: var(--timber-primary); }
-.bill-face.coin { background: color-mix(in srgb, var(--timber-accent) 16%, var(--timber-panel)); color: color-mix(in srgb, var(--timber-accent) 70%, var(--timber-ink)); border-radius: 999px; }
+.bill-face.coin { background: color-mix(in srgb, var(--timber-accent) 30%, var(--timber-panel)); color: var(--timber-ink); border-radius: 999px; }
 .bill-x { grid-area: x; color: var(--timber-muted); font-weight: 700; }
 .bill-row .inp { grid-area: inp; min-height: 2.4rem; }
 .bill-sum { grid-area: sum; justify-self: end; font-size: 0.72rem; color: var(--timber-muted); font-variant-numeric: tabular-nums; }
@@ -1844,7 +1845,7 @@ onUnmounted(() => {
   .sales-list { overflow: visible; }
   .sale-main { gap: 0.6rem; padding: 0.65rem 0.5rem; }
   .sale-when { width: 5.1rem; }
-  .sale-when strong { font-size: 0.84rem; }
+  .sale-when strong { font-size: 0.84rem; white-space: normal; }
   .sale-chev { display: none; }
   .sale-acts .btn { flex: 1 1 auto; }
   .methods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1852,4 +1853,6 @@ onUnmounted(() => {
   .bills { grid-template-columns: 1fr; }
   .bill-row { grid-template-columns: 4.3rem auto minmax(0, 1fr) 5.5rem; grid-template-areas: "face x inp sum"; }
 }
+/* 16px: iPhone no hace zoom al tocar el campo */
+@media (max-width: 767.98px) { .inp:not(.big) { font-size: 1rem; } }
 </style>

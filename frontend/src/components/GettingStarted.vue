@@ -97,7 +97,8 @@ li {
   font-size: 0.9rem;
   color: var(--timber-ink);
 }
-li.done { color: var(--timber-muted); text-decoration: line-through; }
+li.done { color: var(--timber-muted); }
+li.done > span:not(.mark) { text-decoration: line-through; }
 .mark {
   width: 1.25rem;
   height: 1.25rem;
@@ -113,8 +114,10 @@ li.done .mark {
   background: var(--timber-success-soft);
   border-color: transparent;
 }
-a { color: var(--timber-primary); font-weight: 800; font-size: 0.82rem; text-decoration: none; }
+a { margin: -0.35rem -0.6rem; padding: 0.35rem 0.6rem; color: var(--timber-primary); font-weight: 800; font-size: 0.82rem; text-decoration: underline; text-underline-offset: 0.2em; }
 .ghost {
+  margin: -0.4rem -0.5rem;
+  padding: 0.4rem 0.5rem;
   border: none;
   background: transparent;
   color: var(--timber-muted);

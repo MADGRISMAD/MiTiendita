@@ -528,7 +528,7 @@
               <span>Sin precio</span><strong>{{ catalogStats.noprice }}</strong>
             </button>
             <button v-if="catalogStats.noprice" type="button" class="kpi" @click="showBulkPrices = true">
-              <span>Poner precios</span><strong>{{ catalogStats.noprice }} pendientes</strong>
+              <span>Poner precios</span><strong>{{ catalogStats.noprice }}</strong><small>pendientes</small>
             </button>
             <button type="button" class="kpi" :class="{ on: statusFilter === 'nocode' }" @click="statusFilter = 'nocode'">
               <span>Sin código</span><strong>{{ catalogStats.nocode }}</strong>
@@ -570,6 +570,7 @@
                     :value="catalogSearch"
                     @input="catalogSearch = $event.target.value"
                     class="scan-input cat-search"
+                    aria-label="Buscar en el catálogo"
                     type="search"
                     :placeholder="catalogPlaceholder"
                     autocomplete="off"
@@ -625,7 +626,7 @@
               <div class="cat-list">
                 <div v-if="catalogRows.length" class="m-rows only-mobile">
                   <button v-for="p in visibleRows" :key="p.id" type="button" class="m-row" @click="selectMode ? toggleSelect(p.id) : editFood(p)">
-                    <input v-if="selectMode" type="checkbox" :checked="selectedIds.has(p.id)" class="m-row-chk" @click.stop @change="toggleSelect(p.id)" />
+                    <input v-if="selectMode" type="checkbox" :checked="selectedIds.has(p.id)" class="m-row-chk" :aria-label="`Seleccionar ${p.name}`" @click.stop @change="toggleSelect(p.id)" />
                     <span class="avatar" :style="{ '--hue': hueOf(p.menuId) }">
                       <img v-if="hasImg(p)" :src="p.imgUrl" alt="" loading="lazy" @error="brokenImgs.add(p.id)" />
                       <template v-else>{{ initial(p.name) }}</template>
@@ -660,7 +661,7 @@
                   </thead>
                   <tbody>
                     <tr v-for="p in visibleRows" :key="p.id" @click="selectMode ? toggleSelect(p.id) : editFood(p)">
-                      <td v-if="selectMode" class="chk-col" @click.stop><input type="checkbox" :checked="selectedIds.has(p.id)" @change="toggleSelect(p.id)" /></td>
+                      <td v-if="selectMode" class="chk-col" @click.stop><input type="checkbox" :aria-label="`Seleccionar ${p.name}`" :checked="selectedIds.has(p.id)" @change="toggleSelect(p.id)" /></td>
                       <td>
                         <div class="cell-prod">
                           <span class="avatar sm" :style="{ '--hue': hueOf(p.menuId) }">
@@ -690,7 +691,8 @@
                         <span v-else class="muted">—</span>
                       </td>
                       <td v-if="inventoryOn" class="num">
-                        <span class="pill" :class="stockTone(p)">{{ stockLabel(p) }}</span>
+                        <span v-if="!p.needsPrice || Number(p.stock) > 0" class="pill" :class="stockTone(p)">{{ stockLabel(p) }}</span>
+                        <span v-else class="muted">—</span>
                       </td>
                     </tr>
                   </tbody>
@@ -823,6 +825,7 @@
               :value="priceCode"
               @input="priceCode = $event.target.value"
               class="inp big"
+              aria-labelledby="price-title"
               placeholder="Código de barras o nombre"
               autocomplete="off"
               autocorrect="off"
@@ -1602,9 +1605,8 @@
                 @error="$event.target.style.display = 'none'"
               />
               <div class="banner-shade"></div>
-              <button type="button" class="sheet-x" aria-label="Cerrar" @click="closeFoodForm">×</button>
+              <button type="button" class="sheet-x" aria-label="Cerrar" @click="closeFoodForm"><PosIcon name="x" /></button>
               <div class="banner-copy">
-                <p class="sheet-kicker">Catálogo</p>
                 <h3>{{ editingFood ? "Editar producto" : "Nuevo producto" }}</h3>
               </div>
                           </div>
@@ -1637,6 +1639,7 @@
                   <input
                     v-model="foodForm.barcode"
                     class="inp"
+                    aria-label="Código de barras o clave"
                     placeholder="Escanea o escribe"
                     autocomplete="off"
                     data-scan="barcode"
@@ -1779,10 +1782,10 @@
               <p v-if="foodError" class="scan-msg err" role="alert">{{ foodError }}</p>
               <div class="sheet-actions">
                 <button type="button" class="act" @click="closeFoodForm">Cancelar</button>
-                <button type="submit" class="act primary">Guardar<span class="hide-mobile"> producto</span></button>
+                <button type="submit" class="act primary">Guardar<span class="hide-mobile">&nbsp;producto</span></button>
               </div>
               <button v-if="editingFood" type="button" class="delete-link dup-link" @click="duplicateFood">
-                Duplicar<span class="hide-mobile"> producto</span>
+                Duplicar<span class="hide-mobile">&nbsp;producto</span>
               </button>
               <button
                 v-if="editingFood"
@@ -1791,7 +1794,7 @@
                 :disabled="cashBlocked"
                 @click="deleteFood"
               >
-                Eliminar<span class="hide-mobile"> este producto</span>
+                Eliminar<span class="hide-mobile">&nbsp;este producto</span>
               </button>
             </footer>
           </form>
@@ -5789,7 +5792,7 @@ kbd {
   background: color-mix(in srgb, var(--timber-primary) 7%, var(--timber-panel-elevated));
 }
 .tile.out .tile-name,
-.tile.out .tile-price { opacity: 0.6; }
+.tile.out .tile-price { opacity: 0.72; }
 .tile:disabled { opacity: 0.45; cursor: not-allowed; }
 .tile-name {
   flex: 1 0 auto;
@@ -5833,7 +5836,7 @@ kbd {
   place-items: center;
   border-radius: 0.7rem;
   background: hsl(var(--hue, 215) 80% 94%);
-  color: hsl(var(--hue, 215) 55% 34%);
+  color: hsl(var(--hue, 215) 55% 28%);
   font-size: 1.05rem;
   font-weight: 800;
 }
@@ -5922,7 +5925,7 @@ html[data-theme="dark"] .avatar {
 }
 .result:disabled { opacity: 0.45; cursor: not-allowed; }
 .result.out .result-name,
-.result.out .result-price { opacity: 0.65; }
+.result.out .result-price { opacity: 0.72; }
 .result-main {
   flex: 1 1 auto;
   min-width: 0;
@@ -6141,16 +6144,6 @@ html[data-theme="dark"] .avatar {
 .line.on {
   background: color-mix(in srgb, var(--timber-primary) 8%, var(--timber-panel));
   border-color: color-mix(in srgb, var(--timber-primary) 35%, transparent);
-}
-.line.on::before {
-  content: "";
-  position: absolute;
-  left: 0.3rem;
-  top: 0.65rem;
-  bottom: 0.65rem;
-  width: 3px;
-  border-radius: 3px;
-  background: var(--timber-primary);
 }
 .line.bump { animation: line-bump 0.7s ease; }
 @keyframes line-bump {
@@ -7263,7 +7256,11 @@ html[data-theme="dark"] .avatar {
     padding: 0.55rem;
   }
   .finder { padding: 0.7rem 0.7rem 0.45rem; }
-  .tool { min-width: 3.9rem; padding: 0 0.5rem; }
+  .tool { min-width: 2.9rem; padding: 0 0.4rem; }
+  .tool-label { display: none; }
+  .scan-input { padding: 0 0.6rem 0 2.5rem; }
+  .finder-ico { left: 0.75rem; }
+  .finder-row { gap: 0.35rem; }
   .chips { padding: 0.55rem 0.7rem; }
   .tiles {
     grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr));
@@ -7346,6 +7343,7 @@ html[data-theme="dark"] .avatar {
 }
 .kpi {
   display: grid;
+  align-content: start;
   gap: 0.1rem;
   padding: 0.7rem 0.9rem;
   border: 1px solid var(--timber-line);
@@ -7561,8 +7559,8 @@ html[data-theme="dark"] .avatar {
   gap: 0.4rem;
   font-size: 0.82rem;
   font-weight: 600;
-  white-space: nowrap;
 }
+.cell-cat .chip-dot { flex-shrink: 0; }
 .pill {
   display: inline-block;
   padding: 0.2rem 0.6rem;
@@ -7794,7 +7792,6 @@ html[data-theme="dark"] .avatar {
   .product-sheet .banner-copy { bottom: 0.8rem; }
   .product-sheet .product-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0.5rem; }
   .product-sheet .m-wide { grid-column: 1 / -1; }
-  .product-banner .sheet-kicker { display: none; }
   .product-banner h3 { font-size: 1.15rem; }
   .product-sheet .product-banner .sheet-x { top: 0.6rem; }
   .product-body { padding: 0.75rem 0.85rem 1rem; gap: 0.6rem; }
@@ -7814,6 +7811,7 @@ html[data-theme="dark"] .avatar {
 }
 @media (min-width: 768px) and (max-width: 1099.98px) {
   .cat-body { grid-template-columns: 10.5rem minmax(0, 1fr); }
+  .cat-table th, .cat-table td { padding-inline: 0.45rem; }
 }
 
 .check-wide {
@@ -7885,17 +7883,16 @@ html[data-theme="dark"] .avatar {
 .banner-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(10, 18, 32, 0.78) 0%, rgba(10, 18, 32, 0.15) 58%, rgba(10, 18, 32, 0.25) 100%);
+  background: rgba(11, 15, 18, 0.45);
   pointer-events: none;
 }
 .banner-copy {
   position: absolute;
   left: 1rem;
   right: 3.4rem;
-  bottom: 3.15rem;
+  bottom: 0.9rem;
   z-index: 1;
 }
-.product-banner .sheet-kicker { color: #f3c27a; }
 .product-banner h3 {
   color: #fff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
@@ -8161,7 +8158,6 @@ html[data-theme="dark"] .avatar {
 @media (min-width: 768px) and (max-height: 760px) {
   .product-banner { height: 6.5rem; }
   .banner-copy { bottom: 2.7rem; }
-  .product-banner .sheet-kicker { display: none; }
   .product-banner h3 { font-size: 1.05rem; }
   .product-sheet .inp { min-height: 2.35rem; }
   .iva-card { padding: 0.4rem 0.55rem; }

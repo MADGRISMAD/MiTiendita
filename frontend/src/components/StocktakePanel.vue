@@ -608,7 +608,7 @@ onBeforeUnmount(() => {
 .st-qty em { font-style: normal; font-size: 0.78rem; font-weight: 700; color: var(--timber-muted); min-width: 2rem; }
 .st-diff { font-size: 1.05rem; flex: 0 0 auto; }
 .st-diff.bad { color: var(--timber-danger); }
-.st-diff.ok { color: #1f9d57; }
+.st-diff.ok { color: var(--timber-success); }
 .st-none { padding: 1rem; text-align: center; }
 .st-kpis { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
 .st-foot { display: grid; gap: 0.5rem; padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -617,7 +617,7 @@ onBeforeUnmount(() => {
 .st-scan-field { flex: 1 1 auto; max-width: none; }
 .st-cam { flex: 0 0 auto; min-height: 2.75rem; }
 .st-scan-msg { margin: 0; padding: 0.5rem 0.75rem; border-radius: 0.7rem; font-size: 0.88rem; font-weight: 700; background: var(--timber-surface); }
-.st-scan-msg.ok { color: #1f9d57; }
+.st-scan-msg.ok { color: var(--timber-success); }
 .st-scan-msg.warn { background: var(--timber-warning-soft); color: var(--timber-ink); }
 .st-cat { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; padding: 0.45rem 0.8rem; background: var(--timber-surface); border-top: 1px solid var(--timber-line); }
 .st-cat:first-child { border-top: none; }

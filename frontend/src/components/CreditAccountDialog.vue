@@ -197,7 +197,7 @@ onMounted(load);
 .ca-kpi strong { font-size: 1.35rem; }
 .ca-kpi small { font-size: 0.78rem; color: var(--timber-muted); font-weight: 600; }
 .ca-kpi.bad strong { color: var(--timber-danger); }
-.ca-kpi.good strong { color: #1f9d57; }
+.ca-kpi.good strong { color: var(--timber-success); }
 .ca-limit { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem; }
 .ca-limit .adm-field { flex: 1 1 12rem; }
 .ca-pay { display: grid; gap: 0.7rem; padding: 0.85rem; border: 1px solid var(--timber-line); border-radius: 1rem; background: var(--timber-panel-elevated); }
@@ -214,7 +214,7 @@ onMounted(load);
 .ca-what { display: grid; min-width: 0; }
 .ca-what small { color: var(--timber-muted); font-weight: 600; overflow-wrap: anywhere; }
 .ca-row b.neg { color: var(--timber-danger); }
-.ca-row b.pos { color: #1f9d57; }
+.ca-row b.pos { color: var(--timber-success); }
 @media (max-width: 380px) {
   .ca-method { font-size: 0.74rem; flex-direction: column; gap: 0.1rem; padding: 0.3rem; }
 }

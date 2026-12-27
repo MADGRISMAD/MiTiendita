@@ -521,8 +521,8 @@ watch(sort, (v) => {
   margin: 0;
   overflow: hidden;
   padding: 0.45rem 0.6rem;
-  border-left: 3px solid color-mix(in srgb, var(--timber-accent) 60%, transparent);
-  border-radius: 0 0.5rem 0.5rem 0;
+  border: 1px solid var(--timber-line);
+  border-radius: 0.5rem;
   background: var(--timber-surface);
   font-size: 0.84rem;
   line-height: 1.4;

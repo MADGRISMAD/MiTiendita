@@ -31,9 +31,10 @@
           type="button"
           class="icon-btn only-pc"
           :title="isDark ? 'Tema claro' : 'Tema oscuro'"
+          :aria-label="isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"
           @click="toggleUiTheme"
         >
-          {{ isDark ? '☀' : '☾' }}
+          <PosIcon :name="isDark ? 'sun' : 'moon'" :size="18" />
         </button>
         <button
           v-if="moreItems.length || ownerMode"
@@ -159,6 +160,7 @@ import { computed, onMounted, onUnmounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { venueStore } from "../venueStore";
 import BrandName from "./BrandName.vue";
+import PosIcon from "./PosIcon.js";
 import WhatsAppHelp from "./WhatsAppHelp.vue";
 import { themeStore, toggleUiTheme } from "../themeStore";
 import { authStore, canAccessRoute, hasRole, isPartner, isPartnerAdmin, isPlatformAdmin, isPlatformStaff } from "../authStore";
@@ -216,7 +218,7 @@ const billingBanner = computed(() => {
   }
   if (s.billingStatus === "trialing" && s.subscribedInTrial) {
     const days = Number(s.trialDaysLeft);
-    return { tone: "warn", text: `Tu plan ya está listo: el primer cobro es al terminar tu prueba (te quedan ${days} día(s)).` };
+    return { tone: "warn", text: `Tu plan ya está listo: el primer cobro es al terminar tu prueba (${days === 1 ? "te queda 1 día" : `te quedan ${days} días`}).` };
   }
   if (s.billingStatus === "trialing") {
     const days = Number(s.trialDaysLeft);
@@ -225,7 +227,7 @@ const billingBanner = computed(() => {
       text:
         days <= 0
           ? "Tu prueba terminó. Activa un plan para seguir cobrando."
-          : `Prueba: te quedan ${days} día(s). Activa un plan cuando quieras.`,
+          : `Prueba: ${days === 1 ? "te queda 1 día" : `te quedan ${days} días`}. Activa un plan cuando quieras.`,
     };
   }
   if (s.cancelAtPeriodEnd && s.currentPeriodEnd) {
@@ -456,6 +458,8 @@ onUnmounted(() => clearInterval(timer));
   color: var(--timber-danger);
 }
 .billing-banner a {
+  margin: -0.3rem 0;
+  padding: 0.3rem 0;
   color: inherit;
   font-weight: 800;
   text-decoration: underline;
@@ -590,6 +594,8 @@ onUnmounted(() => clearInterval(timer));
 .icon-btn {
   min-height: 2.35rem;
   min-width: 2.6rem;
+  display: inline-grid;
+  place-items: center;
   padding: 0 0.65rem;
   border: none;
   border-radius: 0.5rem;

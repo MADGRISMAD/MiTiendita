@@ -469,7 +469,7 @@
                 <p class="state-line" :class="stationInfo?.online ? 'on' : 'off'">
                   <i></i>{{ stationInfo == null ? 'Revisando la computadora de la caja…' : stationInfo.online ? `Computadora de la caja conectada${stationInfo.name ? ` (${stationInfo.name})` : ''}` : 'La computadora de la caja no está conectada' }}
                 </p>
-                <p class="adm-hint">En la computadora, entra a Configuración → Impresora y elige «Esta computadora imprime los tickets de los otros dispositivos». Debe quedar con MiTiendita abierta.</p>
+                <p class="adm-hint">En la computadora, entra a Configuración → Impresora y elige «Esta computadora imprime los tickets de los otros dispositivos». Debe quedar con Mi Tiendita abierta.</p>
                 <button type="button" class="adm-btn" @click="checkStation">Volver a revisar</button>
               </template>
               <template v-else-if="printRoute.mode === 'station'">
@@ -883,7 +883,7 @@ const PRINTER_MODES = [
 ];
 const PRINT_ROUTES = [
   { id: "local", label: "En este dispositivo", hint: "Sale en la impresora de este equipo, o en el diálogo de imprimir. Es como funciona siempre." },
-  { id: "remote", label: "En la impresora de la caja", hint: "Cobras aquí y el ticket sale en la computadora de la caja, que debe tener MiTiendita abierta." },
+  { id: "remote", label: "En la impresora de la caja", hint: "Cobras aquí y el ticket sale en la computadora de la caja, que debe tener Mi Tiendita abierta." },
   { id: "station", label: "Esta computadora imprime los tickets de los otros dispositivos", hint: "Para la computadora que tiene la impresora. Los tickets que cobren los celulares salen aquí." },
 ];
 const stationInfo = ref(null);
@@ -1781,11 +1781,11 @@ onBeforeUnmount(() => {
   padding: 0.45rem;
   border-radius: 0.7rem;
 }
-.theme-card.light .theme-mock { background: #eef2f7; }
-.theme-card.dark .theme-mock { background: #0b1220; }
+.theme-card.light .theme-mock { background: #eceff1; }
+.theme-card.dark .theme-mock { background: #0f1417; }
 .theme-mock i { border-radius: 0.3rem; background: var(--timber-brand); }
 .theme-card.light .theme-mock b { border-radius: 0.35rem; background: #fff; }
-.theme-card.dark .theme-mock b { border-radius: 0.35rem; background: #172133; }
+.theme-card.dark .theme-mock b { border-radius: 0.35rem; background: #192025; }
 .theme-mock em {
   position: absolute;
   right: 0.7rem;
