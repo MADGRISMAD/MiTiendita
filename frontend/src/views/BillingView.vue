@@ -665,7 +665,6 @@ onMounted(async () => {
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  opacity: 0.75;
 }
 .switch button.on {
   background: var(--timber-ink);

@@ -289,7 +289,7 @@ button.adm-kpi:hover { border-color: color-mix(in srgb, var(--timber-primary) 40
   place-items: center;
   border-radius: 0.85rem;
   background: hsl(var(--h, 214) 70% 92%);
-  color: hsl(var(--h, 214) 55% 32%);
+  color: hsl(var(--h, 214) 55% 28%);
   font-size: 0.92rem;
   font-weight: 800;
   letter-spacing: 0.02em;

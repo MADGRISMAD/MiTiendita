@@ -198,6 +198,7 @@ import { apiService } from "../apiService";
 import { prettyPhone } from "../phone";
 import CreditAccountDialog from "../components/CreditAccountDialog.vue";
 import { venueStore } from "../venueStore";
+import { formatStoreDate } from "../storeTime";
 import { hasRole } from "../authStore";
 import { digits, errText, fold, hueStyle, initials, money } from "../textUtils";
 import { downloadCsv } from "../download";
@@ -233,7 +234,7 @@ function telLink(p) {
 }
 function since(value) {
   const d = new Date(value);
-  return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("es-MX", { month: "short", year: "numeric" }).replace(".", "");
+  return Number.isNaN(d.getTime()) ? "" : formatStoreDate(d, venueStore.timezone, { month: "short", year: "numeric" }).replace(".", "");
 }
 
 const headline = computed(() => {
@@ -281,7 +282,7 @@ const segmentOptions = computed(() => {
 });
 function lastSeen(value) {
   const d = new Date(value);
-  return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("es-MX", { day: "numeric", month: "short" }).replace(".", "");
+  return Number.isNaN(d.getTime()) ? "" : formatStoreDate(d, venueStore.timezone, { day: "numeric", month: "short" }).replace(".", "");
 }
 async function loadStats() {
   try {

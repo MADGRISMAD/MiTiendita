@@ -277,6 +277,8 @@ import PosIcon from "./PosIcon.js";
 import CameraScanner from "./CameraScanner.vue";
 import { apiService } from "../apiService";
 import { money } from "../textUtils";
+import { venueStore } from "../venueStore";
+import { formatStoreDate } from "../storeTime";
 
 const props = defineProps({
   isAdmin: { type: Boolean, default: false },
@@ -304,7 +306,7 @@ const qty = (n) => {
   return Number.isInteger(v) ? String(v) : String(Number(v.toFixed(3)));
 };
 const unitLabel = (u) => ({ kg: "kg", g: "g", litro: "L", l: "L", metro: "m", pieza: "pzas" })[String(u).toLowerCase()] || "pzas";
-const formatWhen = (v) => (v ? new Date(v).toLocaleString("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "");
+const formatWhen = (v) => formatStoreDate(v, venueStore.timezone, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 const statusLabel = (s) => ({ open: "Abierto", applied: "Aplicado", cancelled: "Cancelado" })[s] || s;
 const statusTone = (s) => ({ open: "warn", applied: "ok", cancelled: "" })[s] || "";
 const msgOf = (e, fallback) => e?.response?.data?.message || (typeof e?.response?.data === "string" ? e.response.data : "") || fallback;

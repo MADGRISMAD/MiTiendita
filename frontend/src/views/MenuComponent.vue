@@ -651,7 +651,7 @@
                     <tr>
                       <th v-if="selectMode" class="chk-col"><input type="checkbox" :checked="allVisibleSelected" @change="toggleAllVisible" aria-label="Seleccionar todos" /></th>
                       <th>Producto</th>
-                      <th class="hide-mobile">Código</th>
+                      <th class="only-pc">Código</th>
                       <th class="only-pc">Categoría</th>
                       <th class="num">Precio</th>
                       <th class="num hide-mobile">Costo</th>
@@ -675,7 +675,7 @@
                           </span>
                         </div>
                       </td>
-                      <td class="hide-mobile mono" :class="{ muted: !(p.barcode || p.sku) }">{{ p.barcode || p.sku || 'Sin código' }}</td>
+                      <td class="only-pc mono" :class="{ muted: !(p.barcode || p.sku) }">{{ p.barcode || p.sku || 'Sin código' }}</td>
                       <td class="only-pc">
                         <span class="cell-cat" :style="{ '--hue': hueOf(p.menuId) }">
                           <span class="chip-dot"></span>{{ menuName(p.menuId) }}
@@ -7781,7 +7781,7 @@ html[data-theme="dark"] .avatar {
   .cat-tools { padding: 0.5rem 0.85rem 0.4rem; gap: 0.4rem; }
   .cat-search { min-height: 2.75rem; border-width: 1px; padding-left: 2.6rem; }
   .cat-tools .finder-ico { left: 0.8rem; }
-  .cat-tools .cat-sort { flex: 0 0 7.2rem; font-size: 0.8rem; padding: 0 0.4rem; }
+  .cat-tools .cat-sort { flex: 0 0 7.2rem; font-size: 1rem; padding: 0 0.4rem; text-overflow: ellipsis; }
   .cat-chips { padding: 0 0.85rem 0.55rem; border-bottom: none; }
   .cat-list { overflow: visible; }
   .m-rows { padding: 0.6rem 0.85rem; }

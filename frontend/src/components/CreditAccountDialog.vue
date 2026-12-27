@@ -102,6 +102,7 @@ import PosIcon from "./PosIcon.js";
 import { apiService, apiErrorMessage } from "../apiService";
 import { money } from "../textUtils";
 import { venueStore } from "../venueStore";
+import { formatStoreDate } from "../storeTime";
 import { defaultPayMethod, onlyEnabled } from "../payMethods";
 
 const props = defineProps({
@@ -129,7 +130,7 @@ const amount = ref(null);
 const method = ref(defaultPayMethod(ALL_METHODS, venueStore.disabledPayMethods));
 const note = ref("");
 
-const when = (v) => (v ? new Date(v).toLocaleString("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "");
+const when = (v) => formatStoreDate(v, venueStore.timezone, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 const msgOf = apiErrorMessage;
 const labelOf = (e) => (e.type === "charge" ? "Venta fiada" : e.type === "void" ? "Venta anulada" : `Abono en ${({ cash: "efectivo", card: "tarjeta", transfer: "transferencia" })[e.method] || "otro medio"}`);
 
