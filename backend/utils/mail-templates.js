@@ -1,6 +1,6 @@
 /**
- * Machote HTML de correos Mi Tiendita — un solo diseño para todos los envíos.
- * Colores alineados al POS (grafito #33404a / topbar #1b2227).
+ * Diseño de los correos de Mi Tiendita — uno solo para todos los envíos, también el aviso de deploy.
+ * Colores del POS: grafito #1b2227 y verde limón #d3e65c.
  */
 const { escapeHtml } = require('./html');
 
@@ -16,6 +16,7 @@ const BRAND = {
   line: 'rgba(27,34,39,0.10)',
   success: '#2e7d32',
   successSoft: '#e8f5e9',
+  alert: '#a3271f',
 };
 
 function wordmark(onDark) {
@@ -26,81 +27,77 @@ function wordmark(onDark) {
 /** Botón principal + enlace de respaldo */
 function cta(url, label) {
   const safeUrl = escapeHtml(url);
-  const safeLabel = escapeHtml(label);
   return `
-    <table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0 8px">
-      <tr>
-        <td style="border-radius:10px;background:${BRAND.primary}">
-          <a href="${safeUrl}" style="display:inline-block;padding:13px 20px;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;border-radius:10px">${safeLabel}</a>
-        </td>
-      </tr>
-    </table>
+    <p style="margin:24px 0 12px"><a href="${safeUrl}" style="display:inline-block;padding:14px 22px;border-radius:8px;background:${BRAND.topbar};color:#ffffff;text-decoration:none;font-weight:700;font-size:15px">${escapeHtml(label)}</a></p>
     <p style="margin:0 0 8px;font-size:12px;line-height:1.45;color:${BRAND.muted};word-break:break-all">
       Si el botón no abre, copia este enlace:<br>
       <a href="${safeUrl}" style="color:${BRAND.primary}">${safeUrl}</a>
     </p>`;
 }
 
-/** Caja de datos (folio, RFC, etc.) */
+/** Lista de datos (folio, RFC, etc.) */
 function dataBox(rows) {
   const lines = rows
     .filter((r) => r && r.value != null && String(r.value).trim() !== '')
     .map(
       (r) => `
       <tr>
-        <td style="padding:8px 0;border-bottom:1px solid ${BRAND.line};width:38%;font-size:12px;font-weight:700;color:${BRAND.muted};text-transform:uppercase;letter-spacing:.04em;vertical-align:top">${escapeHtml(r.label)}</td>
-        <td style="padding:8px 0;border-bottom:1px solid ${BRAND.line};font-size:14px;font-weight:700;color:${BRAND.ink};word-break:break-word">${escapeHtml(r.value)}</td>
+        <td style="padding:10px 14px 10px 0;border-bottom:1px solid #d5dbdf;width:36%;font-size:14px;color:${BRAND.muted};vertical-align:top">${escapeHtml(r.label)}</td>
+        <td style="padding:10px 0;border-bottom:1px solid #d5dbdf;font-size:15px;font-weight:700;color:${BRAND.ink};word-break:break-word">${escapeHtml(r.value)}</td>
       </tr>`
     )
     .join('');
   return `
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:16px 0;background:${BRAND.surface};border-radius:12px;padding:4px 14px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 18px;border-collapse:collapse">
       ${lines}
     </table>`;
 }
 
 function paragraph(text) {
-  return `<p style="margin:0 0 12px;font-size:15px;line-height:1.55;color:${BRAND.ink}">${text}</p>`;
+  return `<p style="margin:0 0 12px;font-size:16px;line-height:1.55;color:${BRAND.ink}">${text}</p>`;
 }
 
+/** Firma al pie: Mi Tiendita es un producto de Hyperion. */
+const HYPERION = `<p style="margin:22px 0 0;font-size:12px;line-height:1.5;color:${BRAND.muted}">Un producto de</p>
+        <p style="margin:4px 0 0"><a href="https://www.hyperionmkt.com" style="color:${BRAND.muted};font-size:15px;font-weight:700;text-decoration:none"><img src="https://www.hyperionmkt.com/brand/hyperion-correo.png" width="104" height="27" alt="Hyperion" style="display:inline-block;border:0"></a></p>`;
+
 /**
- * Machote base. Todos los correos pasan por aquí.
- * @param {{ eyebrow?: string, title: string, body: string, footerNote?: string }} opts
+ * Diseño base. Todos los correos pasan por aquí: letrero grafito con el logo, el título sobre verde limón y la hoja blanca.
+ * @param {{ title: string, body: string, footerNote?: string, alert?: boolean }} opts  alert: el título va en rojo (algo falló)
  */
-function renderMachote({ eyebrow = 'Mi Tiendita', title, body, footerNote }) {
-  const year = new Date().getFullYear();
+function renderMachote({ title, body, footerNote, alert = false }) {
   const note = footerNote || 'Si no solicitaste esto, puedes ignorar este correo.';
+  const sign = alert ? `background:${BRAND.alert};color:#ffffff` : `background:${BRAND.accent};color:${BRAND.ink}`;
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light" />
   <title>${escapeHtml(title)}</title>
 </head>
 <body style="margin:0;padding:0;background:${BRAND.surface};font-family:Figtree,'Segoe UI',Helvetica,Arial,sans-serif;color:${BRAND.ink}">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${BRAND.surface};padding:28px 12px">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${BRAND.surface}">
     <tr>
-      <td align="center">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:${BRAND.panel};border-radius:18px;overflow:hidden;box-shadow:0 16px 40px rgba(18,32,56,.10)">
+      <td align="center" style="padding:28px 12px 32px">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:${BRAND.panel};border-radius:12px;overflow:hidden;text-align:left">
           <tr>
-            <td style="background:${BRAND.topbar};padding:24px 26px;color:#ffffff">
-              <div style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.78">${escapeHtml(eyebrow)}</div>
-              <div style="font-size:24px;font-weight:800;letter-spacing:-0.02em;margin-top:6px;line-height:1.25">${escapeHtml(title)}</div>
+            <td style="background:${BRAND.topbar};padding:18px 28px">
+              <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+                <td style="padding:0 12px 0 0;vertical-align:middle"><img src="https://www.mitiendita.software/icons/icon-192.png" width="44" height="44" alt="" style="display:block;border:0"></td>
+                <td style="vertical-align:middle;font-size:22px">${wordmark(true)}</td>
+              </tr></table>
             </td>
           </tr>
           <tr>
-            <td style="padding:26px 26px 8px">${body}</td>
+            <td style="${sign};padding:20px 28px 22px;font-size:26px;font-weight:800;letter-spacing:-0.02em;line-height:1.2">${escapeHtml(title)}</td>
           </tr>
           <tr>
-            <td style="padding:8px 26px 26px">
-              <div style="border-top:1px solid ${BRAND.line};padding-top:16px;font-size:12px;line-height:1.5;color:${BRAND.muted}">
-                ${escapeHtml(note)}
-                <div style="margin-top:10px">${wordmark(false)}</div>
-                <div style="margin-top:2px">POS en la nube · ${year}</div>
-              </div>
-            </td>
+            <td style="padding:26px 28px 24px">${body}</td>
           </tr>
         </table>
+        <p style="margin:18px 0 0;max-width:560px;font-size:12px;line-height:1.5;color:${BRAND.muted}">${escapeHtml(note)}</p>
+        ${HYPERION}
       </td>
     </tr>
   </table>
@@ -122,7 +119,6 @@ function inviteEmail({ inviteUrl, role, businessName }) {
   return {
     subject: `Invitación a Mi Tiendita${businessName ? ` — ${businessName}` : ''}`,
     html: renderMachote({
-      eyebrow: 'Equipo Mi Tiendita',
       title: 'Te invitaron al equipo',
       body: [
         paragraph(`Te invitaron a unirte a <strong>${escapeHtml(shop)}</strong>.`),
@@ -142,7 +138,6 @@ function passwordResetEmail({ resetUrl }) {
   return {
     subject: 'Restablecer contraseña — Mi Tiendita',
     html: renderMachote({
-      eyebrow: 'Seguridad',
       title: 'Restablecer contraseña',
       body: [
         paragraph('Recibimos una solicitud para cambiar tu contraseña de Mi Tiendita.'),
@@ -158,7 +153,6 @@ function verificationCodeEmail({ code }) {
   return {
     subject: `${code} es tu código de verificación — Mi Tiendita`,
     html: renderMachote({
-      eyebrow: 'Seguridad',
       title: 'Verifica tu correo',
       body: [
         paragraph('Usa este código para terminar de crear tu cuenta en Mi Tiendita:'),
@@ -173,7 +167,6 @@ function invoiceCustomerEmail({ storeName, folio, total, rfc, email }) {
   return {
     subject: `Solicitud de factura ${folio} — ${storeName}`,
     html: renderMachote({
-      eyebrow: storeName || 'Factura',
       title: 'Solicitud de factura recibida',
       body: [
         paragraph(
@@ -196,7 +189,6 @@ function invoiceStoreEmail({ storeName, folio, total, invoice }) {
   return {
     subject: `Factura pedida · ${folio} · ${storeName}`,
     html: renderMachote({
-      eyebrow: 'Ventas · Facturas',
       title: 'Nueva solicitud de factura',
       body: [
         paragraph(
@@ -225,7 +217,6 @@ function welcomeEmail({ name, businessName, appUrl, trialDays }) {
   return {
     subject: `Bienvenido a Mi Tiendita — ${days} días de prueba`,
     html: renderMachote({
-      eyebrow: 'Bienvenida',
       title: `${who}, ya puedes cobrar`,
       body: [
         paragraph(
@@ -251,7 +242,6 @@ function signupNoticeEmail({ requestedPlan, rows, adminUrl }) {
   return {
     subject: `Nuevo registro · plan solicitado: ${asked}${shop ? ` · ${String(shop).trim()}` : ''}`,
     html: renderMachote({
-      eyebrow: 'Equipo',
       title: 'Nuevo registro desde el sitio',
       body: [
         dataBox([{ label: 'Plan solicitado', value: asked }, ...rows]),
@@ -268,7 +258,6 @@ function paymentConfirmedEmail({ businessName, planName, interval, amount, perio
   return {
     subject: `Pago confirmado — ${planName} ${period}`,
     html: renderMachote({
-      eyebrow: 'Facturación',
       title: 'Tu suscripción está activa',
       body: [
         paragraph(
@@ -304,7 +293,6 @@ function dailySummaryEmail({ storeName, dayLabel, summary, appUrl }) {
   return {
     subject: `Resumen de ${storeName || 'tu tienda'} · ${dayLabel} · ${mx(s.total)}`,
     html: renderMachote({
-      eyebrow: 'Resumen del día',
       title: `${storeName || 'Tu tienda'} · ${dayLabel}`,
       body: [
         dataBox([
@@ -333,7 +321,6 @@ function paymentFailedEmail({ businessName, daysLeft, graceEndsAt, appUrl }) {
   return {
     subject: last ? 'Último aviso: tu tienda se bloquea mañana' : 'No pudimos cobrar tu suscripción de Mi Tiendita',
     html: renderMachote({
-      eyebrow: 'Facturación',
       title: last ? 'Último aviso antes del bloqueo' : 'No pudimos cobrar tu plan',
       body: [
         paragraph(
@@ -355,7 +342,6 @@ function subscriptionCancelledEmail({ businessName, planName, periodEnd, appUrl 
   return {
     subject: `Suscripción cancelada — ${planName}`,
     html: renderMachote({
-      eyebrow: 'Facturación',
       title: 'Cancelamos el cargo recurrente',
       body: [
         paragraph(
@@ -377,7 +363,6 @@ function supportReceivedEmail({ storeName, subject, message }) {
   return {
     subject: `Recibimos tu mensaje — ${subject}`,
     html: renderMachote({
-      eyebrow: 'Soporte',
       title: 'Ya estamos leyendo tu caso',
       body: [
         paragraph(
@@ -398,7 +383,6 @@ function supportReplyEmail({ storeName, message }) {
   return {
     subject: `Mensaje de Mi Tiendita para ${storeName || 'tu tienda'}`,
     html: renderMachote({
-      eyebrow: 'Soporte',
       title: 'Te escribimos de Mi Tiendita',
       body: paragraph(body),
       footerNote: 'Responde este correo y lo vemos en soporte.',
@@ -570,6 +554,7 @@ module.exports = {
   renderMachote,
   cta,
   dataBox,
+  paragraph,
   inviteEmail,
   passwordResetEmail,
   verificationCodeEmail,
