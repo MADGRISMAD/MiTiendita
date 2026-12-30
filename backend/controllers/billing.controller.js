@@ -458,7 +458,8 @@ async function webhook(req, res) {
     const query = req.query || {};
 
     // Solo se aceptan avisos firmados por Mercado Pago. Sin la clave, en desarrollo se deja pasar con aviso.
-    const secret = String(process.env.MP_WEBHOOK_SECRET || '').trim();
+    // Las suscripciones pueden cobrarse en otra cuenta (otra aplicación, otra clave) que la de las terminales.
+    const secret = String(process.env.MP_BILLING_WEBHOOK_SECRET || process.env.MP_WEBHOOK_SECRET || '').trim();
     const isProd = process.env.NODE_ENV === 'production';
     if (secret || isProd) {
       const check = verifyMpSignature({ headers: req.headers || {}, query, body, secret });

@@ -118,6 +118,22 @@ test('con firma válida sí se aplica', async () => {
   assert.ok(calls.updates.length >= 1);
 });
 
+test('suscripciones con aplicación propia: vale su clave y no la de las terminales', async () => {
+  process.env.MP_WEBHOOK_SECRET = 'clave-de-terminales';
+  process.env.MP_BILLING_WEBHOOK_SECRET = SECRET;
+  try {
+    for (const [secret, code] of [[SECRET, 200], ['clave-de-terminales', 401]]) {
+      const { controller } = loadController();
+      const n = signed({ secret });
+      const res = fakeRes();
+      await controller.webhook({ headers: n.headers, query: n.query, body: n.body }, res);
+      assert.equal(res.code, code);
+    }
+  } finally {
+    delete process.env.MP_BILLING_WEBHOOK_SECRET;
+  }
+});
+
 test('en producción sin clave se rechaza todo', async () => {
   delete process.env.MP_WEBHOOK_SECRET;
   const prev = process.env.NODE_ENV;
